@@ -31,10 +31,12 @@ The project includes:
 ## Dashboard Previews
 
 ### Executive Overview
-![Dashboard Preview - Page 1](Dashboard_Preview_Page1.png)
+
+![Executive Overview Dashboard](Dashboard_Preview_Page1.png)
 
 ### Products and Refunds
-![Dashboard Preview - Page 2](Dashboard_Preview_Page2.png)
+
+![Products and Refunds Dashboard](Dashboard_Preview_Page2.png)
 
 ## Repository Contents
 - `Maven_Fuzzy_Factory_Analysis.xlsx` – Excel analysis workbook.
