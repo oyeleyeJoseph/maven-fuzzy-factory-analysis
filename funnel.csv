@@ -1,0 +1,26 @@
+﻿Stage,Sessions reaching stage,Step conversion,Share of landing sessions,,
+Landing page (home / lander),421756,,1,,
+Products page,230408,0.546306395166874,0.546306395166874,,
+Individual product page,183957,0.798396757057047,0.436169254260757,,
+Cart,82549,0.448740738324717,0.195726913191514,,
+Shipping,56085,0.679414650692316,0.132979732357097,,
+Billing,45283,0.807399482927699,0.107367767144984,,
+Order confirmed,27950,0.617229423845593,0.0662705450544865,,
+,,,,,
+"Source: SQL query S8. website_pageviews.csv stops at 1,048,575 rows (the Excel row limit), so only sessions up to ID 421,756 (to mid-Jan 2015) are included.",,,,,
+,,,,,
+"Landing page comparison (first page of the session). lander-3 served mobile only and lander-5 desktop only, so compare within a device, not across rows.",,,,,
+Landing page,Sessions,Orders,Conversion rate,First seen,Last seen
+/lander-2,131170,10128,0.0772127773118853,2013-01,2014-12
+/home,119931,8261,0.068881273398871,2012-03,2015-01
+/lander-3,69940,2337,0.0334143551615671,2013-07,2015-01
+/lander-1,47574,2157,0.0453398915373944,2012-06,2013-03
+/lander-5,43756,4359,0.0996206234573544,2014-08,2015-01
+/lander-4,9385,708,0.0754395311667555,2014-02,2014-04
+,,,,,
+Billing page comparison,,,,,
+Billing page,Sessions,Orders,Billing-to-order rate,First seen,Last seen
+/billing,3617,1620,0.44788498755875,2012-03,2013-01
+/billing-2,41666,26330,0.631930110881774,2012-09,2015-01
+,,,,,
+"Both pages ran side by side only from Sep 2012 to Jan 2013 (about 1,660 sessions each): /billing-2 converted 62.1% of billing sessions to orders against 45.1% for /billing.",,,,,

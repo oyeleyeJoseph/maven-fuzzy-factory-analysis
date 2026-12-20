@@ -1,0 +1,19 @@
+﻿Definitions,
+Revenue,Gross revenue = sum of price_usd on orders (before refunds). Net revenue = gross revenue minus refunds.
+Conversion rate,Orders divided by website sessions. Each session produced at most one order.
+Average order value,Gross revenue divided by number of orders.
+Refund rate,Refunded order items divided by order items sold.
+Traffic channel,"Built from utm_source and utm_campaign. Sessions with no UTM tags: referer present = Organic Search, referer missing = Direct."
+,
+Data preparation,
+Dates,Source files use m/d/yyyy h:mm text. Converted to proper timestamps; month and date fields added.
+Product name,"""The Hudson River Mini bear"" corrected to ""The Hudson River Mini Bear"" for consistent labels."
+Missing values,"83,328 sessions have no UTM fields and 39,917 have no http_referer. These are real (untagged traffic), so they were labelled, not filled in."
+Duplicates,No duplicate rows or duplicate primary keys in any table.
+Relationships,Every foreign key resolves. Order totals match their order_items. Each refund amount equals the price of the refunded item.
+Pageview file,"website_pageviews.csv holds exactly 1,048,575 rows, the Excel row limit. It stops at session 421,956 (16 Jan 2015) while sessions run to 472,871. Used only for the funnel, on complete sessions."
+Part months,March 2012 starts on the 19th and March 2015 ends on the 19th.
+,
+Limits,
+Costs,"There is no marketing spend data, so return on ad spend and cost per order cannot be calculated."
+Categories,There is no product category field. Product and primary/add-on role are used instead.

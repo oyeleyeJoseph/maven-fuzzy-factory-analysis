@@ -1,0 +1,8 @@
+﻿Product,Units sold,Revenue (USD),COGS (USD),Primary-item units,Add-on units,Refunded units,Refund value (USD),Share of revenue,Gross margin %,Refund rate (units)
+The Original Mr. Fuzzy,24226,1211057.74,472164.74,23861,365,1237,61837.63,0.624736470889558,0.610122024404881,0.0510608437216214
+The Forever Love Bear,5796,347702.04,130352.04,4803,993,129,7738.71,0.179365638991499,0.625104184030672,0.0222567287784679
+The Birthday Sugar Panda,4985,229260.15,72232.65,3068,1917,301,13842.99,0.118266183597993,0.684931506849315,0.0603811434302909
+The Hudson River Mini Bear,5018,150489.82,47620.82,581,4437,64,1919.36,0.0776317065209499,0.683561187062354,0.0127540852929454
+Total,40025,1938509.75,722370.25,32313,7712,1731,85338.69,1,0.627357948547847,0.0432479700187383
+,,,,,,,,,,
+"Source: SQL queries Q3, Q4 and S4. Only four products exist in the catalogue, so a ""top five"" list has four rows. Item-level figures include add-on items.",,,,,,,,,,
