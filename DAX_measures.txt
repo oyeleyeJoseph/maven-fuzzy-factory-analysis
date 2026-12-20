@@ -1,0 +1,81 @@
+// Maven Fuzzy Factory | Power BI measures
+// Table names assume you import the cleaned CSVs with these names:
+//   orders_clean, order_items_clean, order_item_refunds_clean, products_clean, website_sessions_clean, DateTable
+// Create all measures in a blank table called "_Measures" (Home > Enter data > name it _Measures).
+
+Total Orders = DISTINCTCOUNT ( orders_clean[order_id] )
+
+Total Revenue = SUM ( orders_clean[price_usd] )
+
+Total COGS = SUM ( orders_clean[cogs_usd] )
+
+Gross Margin = [Total Revenue] - [Total COGS]
+
+Gross Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
+
+Total Refunds = SUM ( order_item_refunds_clean[refund_amount_usd] )
+
+Refunded Items = COUNTROWS ( order_item_refunds_clean )
+
+Net Revenue = [Total Revenue] - [Total Refunds]
+
+Average Order Value = DIVIDE ( [Total Revenue], [Total Orders] )
+
+Website Sessions = DISTINCTCOUNT ( website_sessions_clean[website_session_id] )
+
+Conversion Rate = DIVIDE ( [Total Orders], [Website Sessions] )
+
+Revenue per Session = DIVIDE ( [Total Revenue], [Website Sessions] )
+
+Items Sold = COUNTROWS ( order_items_clean )
+
+Product Revenue = SUM ( order_items_clean[price_usd] )
+
+Refund Rate (Items) = DIVIDE ( [Refunded Items], [Items Sold] )
+
+Refund % of Revenue = DIVIDE ( [Total Refunds], [Total Revenue] )
+
+Share of Sessions =
+DIVIDE (
+    [Website Sessions],
+    CALCULATE ( [Website Sessions], ALL ( website_sessions_clean[traffic_channel] ) )
+)
+
+Share of Product Revenue =
+DIVIDE (
+    [Product Revenue],
+    CALCULATE ( [Product Revenue], ALL ( products_clean ) )
+)
+
+Revenue Rank (Product) =
+RANKX ( ALL ( products_clean[product_name] ), [Product Revenue], , DESC, DENSE )
+
+Two-Item Order Share =
+DIVIDE (
+    CALCULATE ( [Total Orders], orders_clean[items_purchased] = 2 ),
+    [Total Orders]
+)
+
+Repeat Session Share =
+DIVIDE (
+    CALCULATE ( [Website Sessions], website_sessions_clean[session_type] = "Repeat" ),
+    [Website Sessions]
+)
+
+Revenue Prior Year =
+CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( DateTable[Date] ) )
+
+Revenue YoY % = DIVIDE ( [Total Revenue] - [Revenue Prior Year], [Revenue Prior Year] )
+
+// ---- Calculated table (Modeling > New table) ----
+DateTable =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2012, 3, 1 ), DATE ( 2015, 3, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Month No", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "Year-Month", FORMAT ( [Date], "YYYY-MM" ),
+    "Quarter", "Q" & QUARTER ( [Date] )
+)
+// After creating it: select Year-Month > Column tools > Sort by column > use a "YearMonthSort" column
+// (add: YearMonthSort = YEAR([Date]) * 100 + MONTH([Date])) so the months sort in order.
